@@ -132,6 +132,11 @@ untouched, and nothing needs re-saving.
 
 == Changelog ==
 
+= 2.85.0 =
+* Mega Header: new "Switch to the menu button" setting. A header can keep its
+  full menu down to 1050px, with tighter spacing, so it still shows on a laptop
+  whose browser has its tabs down the side. The default is unchanged.
+
 = 2.81.1 =
 * Assessment Form: the estimate email's heading now reads "Your heat recovery
   estimate".

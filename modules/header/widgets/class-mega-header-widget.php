@@ -83,7 +83,25 @@ class Mega_Header_Widget extends Widget_Base {
 	 * @return array
 	 */
 	public function get_style_depends() {
-		return array( \ErudaToolkit\Modules\Header\Header_Module::STYLE_HANDLE );
+		// The raw setting, not get_settings(): Elementor also asks the bare
+		// widget type for its styles, before any instance or control exists.
+		$settings = method_exists( $this, 'get_data' ) ? $this->get_data( 'settings' ) : array();
+
+		return array(
+			self::is_narrow_drawer( is_array( $settings ) ? $settings : array() )
+				? \ErudaToolkit\Modules\Header\Header_Module::STYLE_HANDLE_NARROW
+				: \ErudaToolkit\Modules\Header\Header_Module::STYLE_HANDLE,
+		);
+	}
+
+	/**
+	 * Whether the full menu is kept down to small laptop windows.
+	 *
+	 * @param array $settings Widget settings.
+	 * @return bool
+	 */
+	private static function is_narrow_drawer( $settings ) {
+		return isset( $settings['drawer_at'] ) && '1049' === (string) $settings['drawer_at'];
 	}
 
 	/**
@@ -440,6 +458,20 @@ class Mega_Header_Widget extends Widget_Base {
 					'frost' => esc_html__( 'Frost — blurs whatever is behind it', 'numbered-accordion' ),
 					'solid' => esc_html__( 'Fill — a flat colour, no blur', 'numbered-accordion' ),
 					'none'  => esc_html__( 'Nothing — stays transparent', 'numbered-accordion' ),
+				),
+			)
+		);
+
+		$this->add_control(
+			'drawer_at',
+			array(
+				'label'       => esc_html__( 'Switch to the menu button', 'numbered-accordion' ),
+				'description' => esc_html__( 'A browser with its tabs down the side leaves a laptop page only about 1,100px wide. The second choice keeps the full menu there, with 16px menu text and tighter gaps between 1050 and 1199px. Check that your own menu fits. The change shows on the live page, not in the editor.', 'numbered-accordion' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '1199',
+				'options'     => array(
+					'1199' => esc_html__( 'Below 1200px', 'numbered-accordion' ),
+					'1049' => esc_html__( 'Below 1050px — small laptops keep the menu', 'numbered-accordion' ),
 				),
 			)
 		);
@@ -1944,6 +1976,7 @@ class Mega_Header_Widget extends Widget_Base {
 			data-ehdr-stick-at="<?php echo esc_attr( (string) $stickAt ); ?>"
 			data-ehdr-grab="<?php echo esc_attr( (string) $grab ); ?>"
 			data-ehdr-scroll="<?php echo esc_attr( $scrollMode ); ?>"
+			<?php echo self::is_narrow_drawer( $settings ) ? ' data-ehdr-drawer-at="1049"' : ''; ?>
 			<?php echo $detached ? ' data-ehdr-detached' : ''; ?>
 			data-ehdr-scramble-step="<?php echo esc_attr( (string) $step ); ?>"
 			<?php echo '' !== $preview ? ' data-ehdr-preview="' . esc_attr( $preview ) . '"' : ''; ?>

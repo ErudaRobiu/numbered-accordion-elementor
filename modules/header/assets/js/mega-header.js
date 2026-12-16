@@ -530,11 +530,17 @@
 		 * window whatever the padding does -- the row overflowed its own bar
 		 * and the button hung off the end. The drawer is the right layout for
 		 * that band, so the breakpoint sits above it.
+		 *
+		 * A site whose menu is short enough can ask for 1049 instead, which
+		 * also loads the stylesheet that tightens the row to fit. The two
+		 * have to agree, so this reads the number rather than assuming it.
 		 */
+		var drawerAt = parseInt( root.getAttribute( 'data-ehdr-drawer-at' ), 10 ) || 1199;
+
 		function isNarrow() {
 			return (
 				typeof window.matchMedia === 'function' &&
-				window.matchMedia( '(max-width: 1199px)' ).matches
+				window.matchMedia( '(max-width: ' + drawerAt + 'px)' ).matches
 			);
 		}
 

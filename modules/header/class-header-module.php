@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Header_Module extends Elementor_Module {
 
 	const STYLE_HANDLE  = 'ehdr-mega-header';
+	const STYLE_HANDLE_NARROW = 'ehdr-mega-header-narrow';
 	const SCRIPT_HANDLE = 'ehdr-mega-header';
 
 	/**
@@ -64,6 +65,15 @@ final class Header_Module extends Elementor_Module {
 		wp_register_style(
 			self::STYLE_HANDLE,
 			ERUDA_URL . 'modules/header/assets/css/mega-header.css',
+			array(),
+			ERUDA_VERSION
+		);
+
+		// The same stylesheet with the drawer starting at 1049px. Built by
+		// bin/build-header-css.php; a media query cannot read a setting.
+		wp_register_style(
+			self::STYLE_HANDLE_NARROW,
+			ERUDA_URL . 'modules/header/assets/css/mega-header-narrow.css',
 			array(),
 			ERUDA_VERSION
 		);

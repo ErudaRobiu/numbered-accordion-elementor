@@ -1600,6 +1600,15 @@ function header_panel_markup( $parts ) {
 	return $probe->markup( array( 'items' => array( $item ) ) );
 }
 
+// The narrow stylesheet is generated, so it must never drift from its source.
+require_once dirname( __DIR__ ) . '/bin/build-header-css.php';
+$ehdr_css = dirname( __DIR__ ) . '/modules/header/assets/css/';
+check( 'the narrow header stylesheet is up to date (run bin/build-header-css.php)', true,
+	eruda_narrow_header_css( (string) file_get_contents( $ehdr_css . 'mega-header.css' ) ) === (string) file_get_contents( $ehdr_css . 'mega-header-narrow.css' ) );
+$ehdr_item = array( array( 'label' => 'About' ) );
+check( 'the drawer breakpoint is left alone by default', false, (bool) strpos( ( new Header_Render_Probe() )->markup( array( 'items' => $ehdr_item ) ), 'data-ehdr-drawer-at' ) );
+check( 'and written when the menu is kept on small laptops', true, (bool) strpos( ( new Header_Render_Probe() )->markup( array( 'items' => $ehdr_item, 'drawer_at' => '1049' ) ), 'data-ehdr-drawer-at="1049"' ) );
+
 $both  = header_panel_markup( array( 'links' => true, 'image' => true, 'blurb' => true ) );
 $only  = header_panel_markup( array( 'links' => true ) );
 $noimg = header_panel_markup( array( 'links' => true, 'blurb' => true ) );
